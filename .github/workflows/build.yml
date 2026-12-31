@@ -27,9 +27,13 @@ jobs:
         with:
           go-version: '1.27.4'
           cache: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.15.2'
+      # python.org's zip edition: it goes inside the app, and the installer edition holds slightly different files.
+      - name: Get Python
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/python.zip" https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.zip
+          echo "d6da9c33a32cf111e1d52b91392c83ea6a808545b646e0557f66cb6d9ee76785 *$RUNNER_TEMP/python.zip" | sha256sum -c -
+          7z x -y -o"$RUNNER_TEMP/python" "$RUNNER_TEMP/python.zip" > /dev/null
+          cygpath -w "$RUNNER_TEMP/python" >> "$GITHUB_PATH"
       - name: Get esbuild
         run: |
           npm install --no-save --prefix "$RUNNER_TEMP/esbuild" esbuild@0.28.2

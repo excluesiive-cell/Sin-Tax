@@ -55,7 +55,7 @@ It connects to:
 
 ## Build it yourself
 
-You need Windows, Go 1.27.4, Python 3.15.2 (64-bit) and [esbuild](https://esbuild.github.io) 0.28.2 saved as `tools\esbuild.exe`.
+You need Windows, Go 1.27.4, Python 3.15.2 from [python.org's zip](https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.zip) and [esbuild](https://esbuild.github.io) 0.28.2 saved as `tools\esbuild.exe`.
 
 ```powershell
 python build.py --out Sin-Tax.exe
