@@ -1,0 +1,14 @@
+# signing keys never belong here
+*.key
+
+# made by build.py
+*.exe
+shell/engine.zip
+shell/index.release.html
+shell/icon*.png
+shell/rsrc_windows_amd64.syso
+
+__pycache__/
+*.pyc
+latest.json
+SHA256SUMS.txt

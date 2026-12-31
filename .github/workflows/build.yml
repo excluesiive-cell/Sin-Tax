@@ -1,0 +1,50 @@
+# Builds Sin-Tax.exe from this repository and records a public proof of which commit made it.
+# A version tag (v2.3) also puts the files in a draft release. The update signature is added by hand
+# before publishing: the signing key is never on GitHub.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write      # make the draft release
+  id-token: write      # sign the build proof
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Exact versions: the same source and tools give the same file, byte for byte.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.2'
+      - name: Get esbuild
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/esbuild" esbuild@0.28.2
+          cp "$RUNNER_TEMP/esbuild/node_modules/@esbuild/win32-x64/esbuild.exe" tools/esbuild.exe
+      - name: Build
+        run: |
+          python build.py --out Sin-Tax.exe
+          sha256sum Sin-Tax.exe | tee SHA256SUMS.txt | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: Sin-Tax.exe
+      - name: Draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -qF "appVersion = \"${GITHUB_REF_NAME#v}\"" shell/main.go || { echo "the tag isn't the app's version"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Sin Tax ${GITHUB_REF_NAME#v}" --notes "SHA-256: \`$(cut -c1-64 SHA256SUMS.txt)\`" Sin-Tax.exe SHA256SUMS.txt

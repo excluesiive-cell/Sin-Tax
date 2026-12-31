@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Sin Tax</title>
+<style>
+:root{--accent:#b79cff;--star:#fff;--bg:#0e0d11;--panel:#17151c;--panel2:#1d1a24;--text:#f2f1f6;--dim:#9b96a8;--line:#2a2733;
+  --font:"Segoe UI",system-ui,sans-serif;--display:Bahnschrift,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font);
+  -webkit-font-smoothing:antialiased}
+body{display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(1100px 600px at 50% -10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),
+    radial-gradient(800px 500px at 50% 120%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),
+    var(--bg)}
+.win{position:relative;width:min(540px,calc(100vw - 40px));padding:30px 40px 20px;border-radius:26px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--panel2) 80%,transparent),color-mix(in srgb,var(--panel) 92%,transparent));
+  border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));
+  box-shadow:0 40px 100px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);
+  text-align:center;animation:rise .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.x{position:absolute;top:14px;right:16px;width:30px;height:30px;border:0;border-radius:50%;cursor:pointer;
+  background:color-mix(in srgb,#fff 6%,transparent);color:var(--dim);font-size:16px;line-height:1;display:grid;place-items:center;transition:.15s}
+.x:hover{background:color-mix(in srgb,#fff 12%,transparent);color:var(--text)}
+.icon{width:94px;height:94px;margin:2px auto 15px;border-radius:24px;display:grid;place-items:center;position:relative;
+  background:#0b1320;
+  box-shadow:0 20px 44px -16px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 2px 2px rgba(255,255,255,.22),inset 0 -8px 20px rgba(0,0,0,.35);
+  transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.icon svg{width:94px;height:94px;border-radius:24px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.icon::after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.3),transparent 42%);opacity:.7;pointer-events:none}
+body.installing .icon{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.045)}}
+.check{position:absolute;right:-5px;bottom:-5px;width:36px;height:36px;border-radius:50%;background:#32d158;display:grid;place-items:center;
+  box-shadow:0 8px 18px -4px rgba(50,209,88,.6),inset 0 1px 0 rgba(255,255,255,.4);transform:scale(0);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+body.done .check{transform:scale(1)}
+.check svg{width:20px;height:20px}
+h1{margin:0;font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:.02em}
+h1 b{color:var(--accent);font-weight:600}
+.pill{display:inline-block;margin:10px 0 0;padding:4px 13px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.04em;
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 34%,transparent)}
+.sub{margin:12px auto 0;max-width:420px;color:var(--dim);font-size:14px;line-height:1.5}
+.loc{margin:11px auto 0;font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:7px;justify-content:center}
+.loc svg{width:14px;height:14px;opacity:.8}
+.opts{margin:20px 0 6px;display:flex;flex-direction:column;gap:2px;text-align:left;
+  background:color-mix(in srgb,#000 22%,transparent);border:1px solid var(--line);border-radius:16px;padding:4px 4px}
+.opt{display:flex;align-items:center;gap:13px;padding:11px 13px;border-radius:12px;cursor:pointer;transition:background .15s}
+.opt+.opt{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.opt:hover{background:color-mix(in srgb,#fff 3%,transparent)}
+.opt .oi{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.opt .oi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.opt .ot{flex:1;min-width:0}.opt .ot b{display:block;font-size:14.5px;font-weight:600}.opt .ot small{display:block;color:var(--dim);font-size:12px;margin-top:1px}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:color-mix(in srgb,#fff 12%,transparent);transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.9,.3,1);box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.sw input:checked+i{background:var(--accent)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.opt.where{cursor:default}
+.opt.where .ot small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl;text-align:left}
+.chg{flex:none;padding:7px 13px;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));cursor:pointer;
+  background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font:600 13px var(--font);transition:.15s}
+.chg:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.chg[disabled]{opacity:.5;cursor:default}
+.btn{display:block;width:100%;margin:18px 0 0;padding:14px;border:0;border-radius:15px;cursor:pointer;
+  font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.02em;color:var(--bg);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 92%,#fff),var(--accent));
+  box-shadow:0 14px 30px -12px color-mix(in srgb,var(--accent) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4);transition:.15s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.55;cursor:default;filter:none;transform:none}
+.link{margin:12px 0 2px;background:0;border:0;color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer;transition:color .15s}
+.link:hover{color:var(--text);text-decoration:underline}
+.foot{margin:16px -40px -20px;padding:13px 40px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+  font-size:11px;line-height:1.5;color:color-mix(in srgb,var(--dim) 85%,transparent)}
+.prog{margin:30px auto 10px;height:8px;width:88%;border-radius:999px;background:color-mix(in srgb,#000 35%,transparent);overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 70%,#1a3850),var(--accent));
+  box-shadow:0 0 14px color-mix(in srgb,var(--accent) 70%,transparent);transition:width .4s ease}
+.status{margin:14px 0 2px;color:var(--dim);font-size:14px;min-height:20px}
+.err{margin:18px auto 0;max-width:430px;color:#ffb4ad;font-size:13.5px;line-height:1.5;background:color-mix(in srgb,#ff453a 10%,transparent);
+  border:1px solid color-mix(in srgb,#ff453a 40%,transparent);border-radius:12px;padding:12px 14px;display:none}
+[hidden]{display:none!important}
+.view{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+</style></head>
+<body>
+<div class="win">
+  <button class="x" id="xBtn" title="Cancel" aria-label="Cancel">✕</button>
+  <div class="icon" id="icon">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1a1426"/><path d="M32 7 C44 13 52 27 54 57 L10 57 C12 27 20 13 32 7 Z" fill="#7d5bd0"/><path d="M32 19 C41 24 44 33 43 42 C41 50 36 54 32 56 C28 54 23 50 21 42 C20 33 23 24 32 19 Z" fill="#0b0812"/><path d="M24.5 36 L30 39 L25.5 40.5 Z M39.5 36 L34 39 L38.5 40.5 Z" fill="#ffc93c"/></svg>
+    <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#06220f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4 10-11"/></svg></span>
+  </div>
+
+  <h1>Sin Tax</h1>
+  <span class="pill" id="pill">Version 0.0.0</span>
+
+  <!-- welcome / options -->
+  <div class="view" id="vWelcome">
+    <p class="sub">Copy an item in Path of Exile 2 and see what to do with it, and for how much.</p>
+    <div class="opts">
+      <div class="opt where"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+        <span class="ot"><b>Install to</b><small id="dirTxt" title="">Your user folder — no admin needed</small></span>
+        <button type="button" class="chg" id="dirBtn">Change…</button></div>
+      <label class="opt"><span class="oi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <span class="ot"><b>Desktop shortcut</b><small>Add a Sin Tax icon to your desktop</small></span>
+        <span class="sw"><input type="checkbox" id="optDesktop" checked><i></i></span></label>
+      <label class="opt"><span class="oi"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="ot"><b>Start Menu shortcut</b><small>Find it by searching your Start Menu</small></span>
+        <span class="sw"><input type="checkbox" id="optStart" checked><i></i></span></label>
+      <label class="opt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="ot"><b>Open when finished</b><small>Launch Sin Tax after installing</small></span>
+        <span class="sw"><input type="checkbox" id="optLaunch" checked><i></i></span></label>
+    </div>
+    <button class="btn" id="installBtn">Install Sin Tax</button>
+    <button class="link" id="onceBtn">Just run it once, don't install</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <!-- installing -->
+  <div class="view" id="vInstalling" hidden>
+    <div class="prog"><i id="bar"></i></div>
+    <p class="status" id="status">Copying files…</p>
+  </div>
+
+  <!-- done -->
+  <div class="view" id="vDone" hidden>
+    <p class="sub" id="doneSub">You're all set. Sin Tax is ready whenever you are.</p>
+    <button class="btn" id="openBtn">Open Sin Tax</button>
+    <button class="link" id="closeBtn">Close</button>
+  </div>
+
+  <div class="foot">A fan-made tool, not affiliated with or endorsed by Grinding Gear Games.</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let isUpdate = false, dir = '', curDir = '', defDir = '', display = '';
+// the folder line: the usual place reads as "your user folder"; anywhere else shows the path (start cut off if long)
+function showDir(){
+  const usual = dir.toLowerCase() === defDir.toLowerCase();
+  $('dirTxt').textContent = usual ? 'Your user folder — no admin needed' : '‎' + dir;
+  $('dirTxt').title = dir;
+  const moving = isUpdate && dir.toLowerCase() !== curDir.toLowerCase();
+  $('installBtn').textContent = moving ? 'Move & update to ' + display : isUpdate ? 'Update to ' + display : 'Install Sin Tax';
+}
+async function boot(){
+  try { const o = await (await fetch('opts')).json();
+    display = o.display || o.version || '';
+    $('pill').textContent = 'Version ' + display;
+    isUpdate = !!o.isUpdate; dir = curDir = o.dir || ''; defDir = o.default || o.dir || '';
+    showDir();
+  } catch(e){}
+}
+boot();
+$('dirBtn').onclick = async () => {
+  $('err').style.display = 'none'; $('dirBtn').disabled = true;
+  try { const r = await (await fetch('pickdir?from=' + encodeURIComponent(dir))).json();
+    if (r.error) { $('err').textContent = r.error; $('err').style.display = 'block'; }
+    else if (r.dir) { dir = r.dir; showDir(); }
+  } catch(e){}
+  $('dirBtn').disabled = false;
+};
+function show(v){ for (const id of ['vWelcome','vInstalling','vDone']) $(id).hidden = id !== v; }
+$('xBtn').onclick = () => nav('cancel');
+$('onceBtn').onclick = () => nav('runonce');
+$('closeBtn').onclick = () => nav('cancel');
+$('openBtn').onclick = () => nav('launch');
+function nav(action){ fetch(action).catch(()=>{}); setTimeout(()=>{ try{ window.close(); }catch(e){} }, 120); }
+$('installBtn').onclick = async () => {
+  $('err').style.display = 'none';
+  const desktop = $('optDesktop').checked ? 1 : 0, start = $('optStart').checked ? 1 : 0;
+  show('vInstalling'); document.body.classList.add('installing');
+  const steps = isUpdate ? ['Closing the old version…','Copying files…','Updating shortcuts…'] : ['Preparing…','Copying files…','Creating shortcuts…'];
+  let p = 6, si = 0; $('bar').style.width = p + '%'; $('status').textContent = steps[0];
+  const tick = setInterval(()=>{ p = Math.min(90, p + Math.random()*10); $('bar').style.width = p+'%'; si = Math.min(steps.length-1, si + (Math.random()<.5?1:0)); $('status').textContent = steps[si]; }, 260);
+  let r = null;
+  try { r = await (await fetch(`install?desktop=${desktop}&startmenu=${start}&dir=${encodeURIComponent(dir)}`)).json(); } catch(e){ r = {ok:false, error:"Couldn't reach the installer."}; }
+  clearInterval(tick);
+  if (r && r.ok){
+    $('bar').style.width = '100%'; $('status').textContent = 'Done';
+    setTimeout(()=>{ document.body.classList.remove('installing'); document.body.classList.add('done');
+      $('doneSub').textContent = (isUpdate ? 'Updated to ' : 'Installed — ') + ($('pill').textContent) + '.';
+      show('vDone');
+      if ($('optLaunch').checked) setTimeout(()=>nav('launch'), 650);
+    }, 450);
+  } else {
+    document.body.classList.remove('installing');
+    show('vWelcome');
+    $('err').textContent = (r && r.error) || 'The install didn’t finish. If Sin Tax is open, close it and try again.';
+    $('err').style.display = 'block';
+  }
+};
+</script>
+</body></html>
