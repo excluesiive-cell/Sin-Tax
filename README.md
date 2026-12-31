@@ -22,12 +22,24 @@ GitHub also keeps a proof that the file was built from this source. With the [Gi
 gh attestation verify .\Sin-Tax.exe -R excluesiive-cell/Sin-Tax
 ```
 
-## Updates
+## Security & Privacy
 
-- It asks GitHub for a new version 15 seconds after starting, then every 5 minutes. That request holds nothing about you except the app's version.
-- **Nothing installs by itself.** You get an Update button, and it only downloads when you press it.
-- The update must come from this repository's releases, carry a valid Ed25519 signature, and match the signed size and SHA-256. Otherwise it's refused. The signing key is not on GitHub.
-- The code: [`shell/updater.go`](shell/updater.go).
+**What it accesses**
+
+- **Your PC:** it runs as a normal user and reads copied text, to spot items, and new lines in the game's log, to notice sales.
+- **The game:** it never reads the game's memory or changes its files. If you pick a check button (off by default), it presses Ctrl+C once each time you press that button.
+- **No ads and no usage tracking.** Your items and sales are saved on your PC.
+
+**What leaves your PC**
+
+- **Without an account:** requests for updates and prices. Like any website, those services see your IP address.
+- **With an account:** your email, name, profile, level and medals, online status, and what you post. Your sales are shared with friends only if you switch that on. You can delete your account in the app.
+- **With the Chrome add-on:** it reads your sales history and listings from the Path of Exile trade site and passes them to Sin Tax on your PC only.
+
+**How updates work**
+
+- It checks GitHub 15 seconds after starting, then every 5 minutes. **Nothing installs until you press Update.**
+- An update is refused unless it comes from this repository, carries a valid signature, and matches the signed size and SHA-256. The signing key is not on GitHub. The code: [`shell/updater.go`](shell/updater.go).
 
 ## What it does on your PC
 
